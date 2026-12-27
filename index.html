@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#101012" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="me-too" />
+    <meta
+      name="description"
+      content="Tu estudio personal para pensar, escribir y producir videos. Todo comienza con una idea."
+    />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icon-180.png" />
+    <link rel="icon" href="./mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="./manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./app.css" />
+    <title>Mi estudio · me-too</title>
+  </head>
+  <body>
+    <div id="app">
+      <div class="empty"><img src="./mark.svg" width="50" alt="me-too" /></div>
+    </div>
+    <script src="./app.js" defer></script>
+    <script>
+      function report(status) {
+        window.offlineStatus = status
+        window.dispatchEvent(new Event('offlineStatus'))
+      }
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker
+          .register('./sw.js', { updateViaCache: 'none' })
+          .then(function () {
+            return navigator.serviceWorker.ready
+          })
+          .then(function () {
+            report('ready')
+          })
+          .catch(function () {
+            report('error')
+          })
+        setTimeout(function () {
+          if (!window.offlineStatus) report('error')
+        }, 30000)
+      } else report('error')
+    </script>
+  </body>
+</html>
